@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro de foco</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Registro de foco</h1>
+        <p>Guarde o tempo dedicado às suas atividades.</p>
+      </header>
+
+      <form id="session-form" novalidate>
+        <div class="field">
+          <label for="activity">Atividade</label>
+          <input id="activity" name="activity" type="text" required aria-describedby="activity-help form-error">
+          <small id="activity-help">Até 100 caracteres.</small>
+        </div>
+        <div class="field">
+          <label for="minutes">Minutos de foco</label>
+          <input id="minutes" name="minutes" type="number" min="1" max="1440" step="1" required inputmode="numeric" aria-describedby="minutes-help form-error">
+          <small id="minutes-help">Um número inteiro entre 1 e 1440.</small>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button type="submit">Registrar sessão</button>
+      </form>
+
+      <p id="storage-warning" class="warning" role="status" hidden></p>
+      <p id="confirmation" class="confirmation" role="status"></p>
+
+      <section aria-labelledby="sessions-heading">
+        <div class="section-heading">
+          <h2 id="sessions-heading">Sessões</h2>
+          <p class="total" aria-live="polite">Total <strong id="total">0 minutos</strong></p>
+        </div>
+        <p id="empty-state">Suas sessões aparecerão aqui.</p>
+        <ol id="sessions"></ol>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

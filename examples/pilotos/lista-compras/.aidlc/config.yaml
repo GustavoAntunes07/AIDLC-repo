@@ -1,0 +1,95 @@
+version: 1
+workflow_preset: default
+harness: codex
+governance_profile: standard
+
+observer:
+  enabled: false
+
+branches:
+  default: main
+  development: dev
+  intent_prefix: intent/
+  enforce_intent_branch: true
+
+review:
+  max_cycles: 3
+  mode: manual
+
+validation:
+  commands:
+    - aidlc doctor
+    - bun test
+
+agents:
+  required:
+    - aidlc-orchestrator
+    - reader
+    - planner
+    - builder
+    - tester
+    - reviewer
+    - documenter
+
+governance_profiles:
+  strict:
+    description: Stop after every lifecycle stage for explicit developer approval.
+    approval_gates:
+      - context_ready
+      - in_development
+      - ready_for_testing
+      - review
+      - approved
+      - done
+      - closed
+  standard:
+    description: Require approval before implementation and before final completion.
+    approval_gates:
+      - in_development
+      - done
+      - closed
+  autonomous:
+    description: Continue until validation fails, reviewer rejects, or risk/blockers require developer input.
+    approval_gates:
+      - done
+      - closed
+
+lifecycle:
+  initial_status: backlog
+  terminal_statuses:
+    - done
+    - closed
+  transitions:
+    backlog:
+      - context_ready
+      - closed
+      - escalated
+    context_ready:
+      - in_development
+      - backlog
+      - closed
+      - escalated
+    in_development:
+      - ready_for_testing
+      - context_ready
+      - closed
+      - escalated
+    ready_for_testing:
+      - review
+      - in_development
+      - closed
+      - escalated
+    review:
+      - approved
+      - in_development
+      - closed
+      - escalated
+    approved:
+      - done
+      - review
+      - closed
+      - escalated
+    closed:
+    escalated:
+      - backlog
+      - closed

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de compras</title>
+<main>
+  <h1>Lista de compras</h1>
+  <form>
+    <label for="item">Item</label>
+    <input id="item" required maxlength="100">
+    <button>Adicionar</button>
+  </form>
+  <label for="filter">Mostrar</label>
+  <select id="filter">
+    <option value="all">Todos</option>
+    <option value="pending">Pendentes</option>
+  </select>
+  <p id="empty-state" role="status"></p>
+  <ul id="items"></ul>
+</main>
+<script type="module" src="./app.js"></script>
+</html>

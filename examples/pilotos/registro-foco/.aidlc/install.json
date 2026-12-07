@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "updateProtocol": 1,
+  "frameworkVersion": "0.7.0",
+  "configSchemaVersion": 1,
+  "preset": "default",
+  "harness": "codex",
+  "components": {
+    "preset": "0.7.0",
+    "codex": "0.7.0"
+  },
+  "managed": [
+    {
+      "path": ".aidlc/workflow.md",
+      "kind": "file",
+      "sha256": "ab86643becd5f1276df0ddccf566be10e54c219872a6cc8a95d2ee586c4784de"
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "block",
+      "sha256": "688401594e158cdb77e8884b65b3d9e58cef963f6242b03c69aa19a1d94a9339"
+    },
+    {
+      "path": ".codex/agents/aidlc-orchestrator.toml",
+      "kind": "file",
+      "sha256": "7d7d05c1e25727d3173fac74798cc354aa33c07648d49eb56a5e00a8b8c13a81"
+    },
+    {
+      "path": ".codex/agents/reader.toml",
+      "kind": "file",
+      "sha256": "af892bbad74c7d6b8bf3b08e5d3f7edeab943cd97b4d8c18c3db4c46558f6251"
+    },
+    {
+      "path": ".codex/agents/planner.toml",
+      "kind": "file",
+      "sha256": "4b9954115c488c24295db511e5b82a98444aac2966e4c81876336b9283f169e5"
+    },
+    {
+      "path": ".codex/agents/builder.toml",
+      "kind": "file",
+      "sha256": "a810b2f3f04a68cf48b3fa98a08c357dec5b8631c9e863856bffc88292415a96"
+    },
+    {
+      "path": ".codex/agents/tester.toml",
+      "kind": "file",
+      "sha256": "02034492087cf9b3a2f1a5c47dca8c7a2c74c62d5f5bbbaadd5dc3c935b897bb"
+    },
+    {
+      "path": ".codex/agents/reviewer.toml",
+      "kind": "file",
+      "sha256": "9b3e56142aec77f90718fe5a767f4ef2245bf9a7469445cbc829b7f6438b977b"
+    },
+    {
+      "path": ".codex/agents/documenter.toml",
+      "kind": "file",
+      "sha256": "cf5b0f151e07328e026144056f0a3634bbc3d320aec1e221614a21aa935f8a08"
+    },
+    {
+      "path": "AIDLC.md",
+      "kind": "file",
+      "sha256": "f337fdf2c556e2beb7fd320a3e2344fcd6c0815178dafa30b19a6d23d2fb0b20"
+    }
+  ],
+  "userOwned": [
+    ".aidlc/config.yaml",
+    ".aidlc/state.json",
+    "intents/",
+    ".aidlc/context/",
+    ".aidlc/observations/",
+    "skills/",
+    ".aidlc/backups/"
+  ]
+}
